@@ -19,6 +19,7 @@ nav = [
     { "Protecting your API" = "guides/your-api.md" },
     { "Django admin" = "guides/admin.md" },
     { "Signup anti-spam" = "guides/anti-spam.md" },
+    { "Migrating from dj-rest-auth" = "guides/migrating.md" },
   ] },
   { "Reference" = [
     { "Endpoints" = "reference/endpoints.md" },

@@ -16,6 +16,7 @@ deliberately with `SILENCED_SYSTEM_CHECKS`.
 | `dj_rest_jwt.E007` | allauth's `AccountMiddleware` not in `MIDDLEWARE` |
 | `dj_rest_jwt.E008` | `HEADLESS_FRONTEND_URLS` lacks a page your email choices link to |
 | `dj_rest_jwt.E009` | `ADMIN_LOGIN` on but `dj_rest_jwt.admin_login` URLs not mounted |
+| `dj_rest_jwt.E010` | `CookieUserMiddleware` placed before `AuthenticationMiddleware` or allauth's `AccountMiddleware` |
 
 ## Warnings
 
