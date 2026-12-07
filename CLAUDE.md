@@ -34,9 +34,11 @@ uv build                                                  # sdist + wheel (hatch
 - **`strategy.py`** — `JWTTokenStrategy`, subclass of allauth's (set as `HEADLESS_TOKEN_STRATEGY`).
   Adds the access cookie as a credential for allauth's own views, and refresh-token reuse detection
   (reuse after `REFRESH_REUSE_GRACE_SECONDS` ends the session and sends `signals.refresh_token_reused`).
+  Refreshes of one session are serialized with a cache lock; the session keeps the newest 50 rotated ids.
 - **`middleware.py`** — `TokenTransportMiddleware`. Post-processes every response in the `headless`
   URL namespace: tokens in `meta` → cookies (cookie mode), always strips `session_token` once JWTs are
-  issued, clears cookies on `DELETE auth/session`.
+  issued, clears cookies on `DELETE auth/session`. Also `CookieUserMiddleware` (opt-in): `request.user`
+  from the access cookie for plain Django views; renews on page loads when `REFRESH_COOKIE_PATH` is `/`.
 - **`urls.py`** — allauth's app-client URL tree (`build_urlpatterns(Client.APP)`) without the
   `_allauth/app/` prefix, plus our overrides placed first in the same `headless` namespace.
 - **`views.py`** — `TokenRefreshView` (refresh from cookie or body) and `ChangePasswordView` (re-mints
@@ -65,7 +67,6 @@ uv build                                                  # sdist + wheel (hatch
 - **`demo/`** — `backend/` (Django on the preset, example HTML email templates) + `spa/` (Vite + React on the
   JS client, proxying `/api` to Django).
 - **`docs/`** — Zensical site (`zensical.toml`), deployed to GitHub Pages by `.github/workflows/docs.yml`.
-- **`starter/`** — Not yet ported to the new architecture.
 
 ### Key facts about allauth's JWT model
 

@@ -1,6 +1,6 @@
 __title__ = 'dj-rest-jwt'
 __description__ = 'Secure, API-first JWT authentication for Django, built on django-allauth headless.'
-__url__ = 'http://github.com/memetrusidovski/dj-rest-jwt'
+__url__ = 'https://github.com/memetrusidovski/dj-rest-jwt'
 __version__ = '1.0.0.dev0'
 __author__ = '@memetrusidovski https://github.com/memetrusidovski'
 __author_email__ = ''
