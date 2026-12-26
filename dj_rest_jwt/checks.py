@@ -13,6 +13,7 @@ from . import conf
 
 STRATEGY = "dj_rest_jwt.strategy.JWTTokenStrategy"
 TRANSPORT_MIDDLEWARE = "dj_rest_jwt.middleware.TokenTransportMiddleware"
+COOKIE_USER_MIDDLEWARE = "dj_rest_jwt.middleware.CookieUserMiddleware"
 
 
 def required_frontend_urls():
@@ -132,6 +133,16 @@ def check_middleware(app_configs, **kwargs):
             "allauth.account.middleware.AccountMiddleware is not in MIDDLEWARE.",
             id="dj_rest_jwt.E007",
         ))
+    if COOKIE_USER_MIDDLEWARE in middleware:
+        ours = middleware.index(COOKIE_USER_MIDDLEWARE)
+        needed = ("django.contrib.auth.middleware.AuthenticationMiddleware",
+                  "allauth.account.middleware.AccountMiddleware")
+        if any(name not in middleware or middleware.index(name) > ours for name in needed):
+            errors.append(Error(
+                f"{COOKIE_USER_MIDDLEWARE} must come after AuthenticationMiddleware and allauth's "
+                "AccountMiddleware in MIDDLEWARE.",
+                id="dj_rest_jwt.E010",
+            ))
     return errors
 
 

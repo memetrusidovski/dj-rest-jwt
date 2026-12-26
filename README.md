@@ -24,7 +24,8 @@ with every protection switched on:
 - **A JavaScript client** (`dj-rest-jwt-client`, in `js/`) that refreshes on 401, shares one
   refresh across tabs, and wraps every flow including passkeys. React bindings included.
 - **A secure preset and system checks** that flag settings that weaken it.
-- **A DRF authentication class** for the rest of your API.
+- **A DRF authentication class** for the rest of your API, and a middleware that signs users in
+  to server-rendered pages from the same cookies.
 
 Requires Python 3.12+, Django 6.0+.
 
@@ -160,6 +161,9 @@ cd js && npm install && npm test
 
 Docs are built with [Zensical](https://zensical.org) (`zensical serve`) and published to GitHub
 Pages on every push to `main`.
+
+Changes are listed in [CHANGELOG.md](CHANGELOG.md). To report a vulnerability, see
+[SECURITY.md](SECURITY.md).
 
 ## License
 

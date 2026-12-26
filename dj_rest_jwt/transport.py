@@ -40,14 +40,15 @@ def uses_cookies(request):
     return get_transport(request) == conf.COOKIE
 
 
-def refresh_cookie_path():
-    path = conf.get("REFRESH_COOKIE_PATH")
-    if path:
-        return path
+def refresh_endpoint_path():
     try:
         return reverse("dj_rest_jwt:token_refresh")
     except NoReverseMatch:
-        return "/"
+        return None
+
+
+def refresh_cookie_path():
+    return conf.get("REFRESH_COOKIE_PATH") or refresh_endpoint_path() or "/"
 
 
 def _cookie_kwargs():

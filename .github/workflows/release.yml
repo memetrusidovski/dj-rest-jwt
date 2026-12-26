@@ -1,0 +1,50 @@
+name: Release
+
+# Tag `v1.2.3` publishes the Python package to PyPI; tag `js-v1.2.3` publishes
+# the JS client to npm. Both use trusted publishing (OIDC), so no token is
+# stored here. One-time setup: add this repository and workflow as a trusted
+# publisher on pypi.org (project dj-rest-jwt, environment "pypi") and on
+# npmjs.com (package dj-rest-jwt-client, environment "npm").
+on:
+  push:
+    tags: ['v*', 'js-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  pypi:
+    if: startsWith(github.ref_name, 'v')
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+      - name: The tag must match the package version
+        run: test "v$(uv run python -c 'import dj_rest_jwt; print(dj_rest_jwt.__version__)')" = "$GITHUB_REF_NAME"
+      - run: uv run python runtests.py
+      - run: uv build
+      - run: uv publish
+
+  npm:
+    if: startsWith(github.ref_name, 'js-v')
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      id-token: write
+    defaults:
+      run:
+        working-directory: js
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+      - name: The tag must match the package version
+        run: test "js-v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm ci
+      - run: npx tsc -p tsconfig.json --noEmit && npx vitest run test/client.test.ts
+      - run: npm publish --access public

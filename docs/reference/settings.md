@@ -52,7 +52,7 @@ DJ_REST_JWT = {
     "COOKIE_SECURE": True,
     "COOKIE_SAMESITE": "Lax",
     "COOKIE_DOMAIN": None,
-    "REFRESH_COOKIE_PATH": None,          # defaults to the refresh endpoint's path
+    "REFRESH_COOKIE_PATH": None,          # the refresh endpoint's path; "/" lets CookieUserMiddleware renew on page loads
     "REFRESH_REUSE_GRACE_SECONDS": 10,
     "ADMIN_LOGIN": True,
     "HONEYPOT_FIELD_NAME": "website",

@@ -69,12 +69,12 @@ packages = ["dj_rest_jwt"]
 exclude = ["dj_rest_jwt/tests"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/dj_rest_jwt", "/runtests.py", "/README.md", "/LICENSE", "/AUTHORS"]
+include = ["/dj_rest_jwt", "/runtests.py", "/README.md", "/CHANGELOG.md", "/LICENSE", "/AUTHORS"]
 
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["demo", "starter", "docs", "js"]
+extend-exclude = ["demo", "docs", "js"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]

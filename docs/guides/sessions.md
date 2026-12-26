@@ -51,6 +51,16 @@ arrives with a token that was rotated milliseconds ago. Within `REFRESH_REUSE_GR
 cookies alone, and the client retries with the new tokens. The JS client also serializes
 refreshes across tabs, so this rarely happens at all.
 
+On the server, refreshes of one session run one at a time (a short lock in the cache), so two
+that arrive together cannot overwrite each other's session state. This needs a cache shared by
+all processes, like rate limiting does.
+
+A session remembers its 50 most recently rotated refresh tokens. A replay of an older one is
+still refused, but it only gets a `401` and does not end the session.
+
+If you write your own client (Flutter, Swift, Kotlin): keep one refresh in flight at a time, and
+on `409 token_rotated` retry the original request with the tokens the other refresh stored.
+
 ## Listing and revoking devices
 
 `GET auth/sessions` lists the user's signed-in devices (IP, user agent, last seen);

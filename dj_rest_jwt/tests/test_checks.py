@@ -30,6 +30,13 @@ class SystemCheckTests(SimpleTestCase):
         with override_settings(MIDDLEWARE=middleware):
             self.assertIn("dj_rest_jwt.E005", ids())
 
+    def test_cookie_user_middleware_order(self):
+        name = "dj_rest_jwt.middleware.CookieUserMiddleware"
+        with override_settings(MIDDLEWARE=[*settings.MIDDLEWARE, name]):
+            self.assertNotIn("dj_rest_jwt.E010", ids())
+        with override_settings(MIDDLEWARE=[name, *settings.MIDDLEWARE]):
+            self.assertIn("dj_rest_jwt.E010", ids())
+
     @override_settings(HEADLESS_CLIENTS=("browser", "app"))
     def test_browser_client_warns(self):
         self.assertIn("dj_rest_jwt.W001", ids())

@@ -3,12 +3,35 @@
   "version": "0.1.0",
   "description": "Browser and native-app client for dj-rest-jwt: sign-in flows, token refresh, CSRF, passkeys.",
   "license": "MIT",
+  "homepage": "https://memetrusidovski.github.io/dj-rest-jwt/guides/js-client/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memetrusidovski/dj-rest-jwt.git",
+    "directory": "js"
+  },
+  "bugs": "https://github.com/memetrusidovski/dj-rest-jwt/issues",
+  "keywords": [
+    "django",
+    "allauth",
+    "jwt",
+    "authentication",
+    "passkeys",
+    "react"
+  ],
   "type": "module",
   "sideEffects": false,
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./react": { "types": "./dist/react.d.ts", "import": "./dist/react.js" }
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    }
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -20,7 +43,9 @@
     "react": ">=18"
   },
   "peerDependenciesMeta": {
-    "react": { "optional": true }
+    "react": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
