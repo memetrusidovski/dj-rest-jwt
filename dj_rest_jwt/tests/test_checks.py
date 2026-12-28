@@ -1,3 +1,4 @@
+from contextlib import redirect_stdout
 from io import StringIO
 
 from django.conf import settings
@@ -85,6 +86,22 @@ class GenerateKeyTests(SimpleTestCase):
         call_command("generate_jwt_key", "--bits", "2048", stdout=out)
         key = load_pem_private_key(out.getvalue().encode(), password=None)
         self.assertEqual(key.key_size, 2048)
+
+    @override_settings(HEADLESS_JWT_PRIVATE_KEY="")
+    def test_command_runs_while_there_is_no_key(self):
+        """The E002 check must not block the command that fixes it."""
+        from django.core.management import execute_from_command_line
+
+        with redirect_stdout(StringIO()) as out:
+            execute_from_command_line(["manage.py", "generate_jwt_key", "--bits", "2048"])
+        self.assertIn("BEGIN PRIVATE KEY", out.getvalue())
+
+    def test_module_entry_point_needs_no_settings(self):
+        from dj_rest_jwt.__main__ import main
+
+        with redirect_stdout(StringIO()) as out:
+            main(["generate_jwt_key", "--bits", "2048"])
+        self.assertIn("BEGIN PRIVATE KEY", out.getvalue())
 
 
 class EmailFlowTests(SimpleTestCase):

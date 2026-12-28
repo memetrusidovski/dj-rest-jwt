@@ -88,6 +88,6 @@ verification, reset and sign-in code emails.
 
 ## Sending
 
-Configure Django's email backend as usual (`EMAIL_BACKEND`, `DEFAULT_FROM_EMAIL`). To change how
+Configure Django's email delivery as usual (`MAILERS` on Django 6.1 and later, `EMAIL_BACKEND` before; `DEFAULT_FROM_EMAIL`). To change how
 mail is sent (a queue, an API like Postmark or SES, extra headers), override `send_mail` on an
 allauth account adapter (`ACCOUNT_ADAPTER`).

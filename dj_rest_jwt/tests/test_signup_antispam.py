@@ -46,6 +46,14 @@ class CaptchaTests(TestCase):
         self.assertEqual(resp.status_code, 401, body)
         self.assertEqual(post.call_args.kwargs["data"]["response"], "tok")
 
+    @override_settings(ALLAUTH_TRUSTED_CLIENT_IP_HEADER="CF-Connecting-IP")
+    def test_captcha_gets_the_visitor_address_not_the_proxy(self):
+        with mock.patch("dj_rest_jwt.signup.requests.post", return_value=captcha_reply(True)) as post:
+            Api().call("post", f"{AUTH}/auth/signup",
+                       {"email": "new@example.com", "password": PASSWORD, "captcha_token": "tok"},
+                       HTTP_CF_CONNECTING_IP="203.0.113.9")
+        self.assertEqual(post.call_args.kwargs["data"]["remoteip"], "203.0.113.9")
+
     def test_rejected_token_fails(self):
         with mock.patch("dj_rest_jwt.signup.requests.post", return_value=captcha_reply(False)):
             resp, body = signup(captcha_token="tok")

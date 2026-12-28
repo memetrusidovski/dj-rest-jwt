@@ -66,5 +66,5 @@ DJ_REST_JWT = {
 
 | Command | |
 |---|---|
-| `generate_jwt_key [--bits 2048\|3072\|4096]` | Print a new RSA private key for `HEADLESS_JWT_PRIVATE_KEY` |
+| `generate_jwt_key [--bits 2048\|3072\|4096]` | Print a new RSA private key for `HEADLESS_JWT_PRIVATE_KEY`. Also `python -m dj_rest_jwt generate_jwt_key`, which works before the settings can load. |
 | `copy_email_templates DEST [--only NAME ...] [--force]` | Copy allauth's email templates into `DEST` for editing |

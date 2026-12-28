@@ -143,6 +143,8 @@ class JWTTokenStrategy(AllauthJWTTokenStrategy):
         if now - rotated_at <= conf.get("REFRESH_REUSE_GRACE_SECONDS"):
             return None
 
+        # The user id, not a credential.
+        # nosemgrep: python-logger-credential-disclosure
         logger.warning("Refresh token reuse detected; ending session for user %s", payload.get("sub"))
         end_session(session)
         refresh_token_reused.send(

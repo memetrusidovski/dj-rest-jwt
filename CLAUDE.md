@@ -53,7 +53,8 @@ uv build                                                  # sdist + wheel (hatch
 - **`checks.py`** — System checks `dj_rest_jwt.E0xx/W0xx` enforcing the preset; deploy checks under
   `check --deploy`.
 - **`conf.py`** — Our own settings, read from the `DJ_REST_JWT` dict.
-- **`management/commands/generate_jwt_key.py`** — Prints an RSA key for `HEADLESS_JWT_PRIVATE_KEY`.
+- **`management/commands/generate_jwt_key.py`** — Prints an RSA key for `HEADLESS_JWT_PRIVATE_KEY`. Same as
+  `python -m dj_rest_jwt generate_jwt_key` (`__main__.py`, `keys.py`), which needs no settings.
 - **`management/commands/copy_email_templates.py`** — Copies allauth's email templates into a project for editing.
 - **`defaults.email_flows()`** — Picks code vs link for verification/reset and login-by-code; `checks.E008`
   requires only the frontend URLs those choices need.

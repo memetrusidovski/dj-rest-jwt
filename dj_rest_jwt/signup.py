@@ -45,6 +45,25 @@ def verify_captcha(token, remote_ip=None):
     return bool(result.get("success"))
 
 
+def client_ip():
+    """
+    The visitor's address as allauth works it out, so that behind a proxy or
+    CDN it honours ALLAUTH_TRUSTED_PROXY_COUNT / ALLAUTH_TRUSTED_CLIENT_IP_HEADER
+    instead of reporting the proxy. None if it cannot be determined.
+    """
+    from allauth.account.adapter import get_adapter
+    from allauth.core import context
+    from django.core.exceptions import PermissionDenied
+
+    request = getattr(context, "request", None)
+    if request is None:
+        return None
+    try:
+        return get_adapter().get_client_ip(request)
+    except PermissionDenied:
+        return None
+
+
 class SignupForm(forms.Form):
 
     def __init__(self, *args, **kwargs):
@@ -58,10 +77,7 @@ class SignupForm(forms.Form):
         if cleaned.get(conf.get("HONEYPOT_FIELD_NAME")):
             raise forms.ValidationError(_("Signup could not be completed."), code="spam")
         if conf.get("CAPTCHA_BACKEND") and "captcha_token" in cleaned:
-            from allauth.core import context
-
-            request = getattr(context, "request", None)
-            remote_ip = request.META.get("REMOTE_ADDR") if request is not None else None
+            remote_ip = client_ip()
             if not verify_captcha(cleaned["captcha_token"], remote_ip=remote_ip):
                 self.add_error("captcha_token", _("Captcha verification failed."))
         return cleaned

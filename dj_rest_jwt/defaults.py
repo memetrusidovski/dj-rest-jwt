@@ -7,7 +7,7 @@ Secure defaults for an API-first project. In settings.py::
     MIDDLEWARE = [..., *DJ_REST_JWT_MIDDLEWARE]   # after Session/Csrf/Auth middleware
 
     HEADLESS_FRONTEND_URLS = {...}   # where your SPA handles email links
-    HEADLESS_JWT_PRIVATE_KEY = env("JWT_PRIVATE_KEY")   # manage.py generate_jwt_key
+    HEADLESS_JWT_PRIVATE_KEY = env("JWT_PRIVATE_KEY")   # python -m dj_rest_jwt generate_jwt_key
 
 then override anything below. ``manage.py check`` (and ``--deploy``) reports
 settings that weaken the result.
@@ -16,7 +16,8 @@ To switch emails between codes and links, use ``email_flows()`` (below).
 """
 
 
-def email_flows(verification="code", password_reset="code", login_code=False):
+# "code" below is a mode, not a password.
+def email_flows(verification="code", password_reset="code", login_code=False):  # nosec B107
     """
     Pick how each email flow works, as settings to merge into settings.py::
 
@@ -140,7 +141,9 @@ SOCIALACCOUNT_EMAIL_AUTHENTICATION_AUTO_CONNECT = False
 SOCIALACCOUNT_LOGIN_ON_GET = False
 
 # --- DRF -------------------------------------------------------------------
-REST_FRAMEWORK = {
+# allauth rate-limits the auth endpoints. Throttling for your own API is your
+# choice: add DEFAULT_THROTTLE_CLASSES / DEFAULT_THROTTLE_RATES to this dict.
+REST_FRAMEWORK = {  # nosemgrep: missing-throttle-config
     "DEFAULT_AUTHENTICATION_CLASSES": ["dj_rest_jwt.authentication.JWTAuthentication"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
 }
