@@ -59,6 +59,10 @@ CACHES = {"default": {
 }}
 ```
 
+!!! warning "Adding this to an existing settings file"
+    A setting defined later in the file replaces the preset's value. `startproject` writes its own
+    `AUTH_PASSWORD_VALIDATORS`; delete it to get the preset's (minimum length 10).
+
 The preset sets the rest: token lifetimes, Argon2, password rules, mandatory email verification,
 enumeration protection, MFA and passkeys, DRF defaults. Override any of it after the import.
 [Settings reference](reference/settings.md).
@@ -80,10 +84,15 @@ urlpatterns = [
 ## Key, database, checks
 
 ```bash
-python manage.py generate_jwt_key   # put the output in JWT_PRIVATE_KEY; never commit it
+python -m dj_rest_jwt generate_jwt_key   # put the output in JWT_PRIVATE_KEY; never commit it
 python manage.py migrate
 python manage.py check --deploy
 ```
+
+Generate the key first: the settings above cannot load without `JWT_PRIVATE_KEY`, and
+`python -m dj_rest_jwt` does not need them. The value has several lines; quote it in a shell
+(`export JWT_PRIVATE_KEY="$(python -m dj_rest_jwt generate_jwt_key)"`) or keep it in your secret
+store.
 
 `check --deploy` runs the [system checks](reference/checks.md); fix anything they report before
 going live.

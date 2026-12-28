@@ -14,7 +14,7 @@
   {% if form.non_field_errors %}
     {% for error in form.non_field_errors %}<p class="errornote">{{ error }}</p>{% endfor %}
   {% endif %}
-  <form method="post" id="login-form">
+  <form method="post" id="login-form">{# nosemgrep: django-no-csrf-token (the token is on the next line) #}
     {% csrf_token %}
     {% for field in form.visible_fields %}
       <div class="form-row">

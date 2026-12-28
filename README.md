@@ -91,7 +91,7 @@ urlpatterns = [
 Then:
 
 ```bash
-python manage.py generate_jwt_key   # put the output in JWT_PRIVATE_KEY; never commit it
+python -m dj_rest_jwt generate_jwt_key   # put the output in JWT_PRIVATE_KEY; never commit it
 python manage.py migrate
 python manage.py check --deploy
 ```

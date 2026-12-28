@@ -51,7 +51,7 @@ def check_tokens(app_configs, **kwargs):
     if algorithm.startswith("RS") and not _setting("HEADLESS_JWT_PRIVATE_KEY"):
         errors.append(Error(
             "HEADLESS_JWT_PRIVATE_KEY is empty; no JWT can be signed.",
-            hint="Run `manage.py generate_jwt_key` and load the output from your secrets/environment.",
+            hint="Run `python -m dj_rest_jwt generate_jwt_key` and load the output from your secrets/environment.",
             id="dj_rest_jwt.E002",
         ))
     if "app" not in tuple(_setting("HEADLESS_CLIENTS", ("browser", "app"))):
